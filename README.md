@@ -25,7 +25,7 @@ question ─► Planner ─► SQL Writer ─► Validator ──ok──► Exp
 - A 10-second query timeout (SQLite progress handler).
 
 ## Data
-Queries the 4-table retail database from the [Retail Sales Analytics](../retail-sales-analytics)
+Queries the 4-table retail database from the [Retail Sales Analytics](https://github.com/Harshavardhanreddy-116/Retail-Sales-Analytics-SQL-Power-BI)
 project: `customers` (8,000), `products` (167), `orders` (24,000), `order_items` (39,411), plus
 the `sales` view. The data is synthetic.
 
@@ -37,13 +37,9 @@ when the agent's result rows match the gold rows (**execution accuracy**). Two s
 - **baseline:** full schema in the prompt, no retries
 - **full:** schema retrieval + self-correcting retries
 
-| Mode | Accuracy | Easy | Medium | Hard | Median latency |
-|---|---|---|---|---|---|
-| baseline | _run the benchmark_ | | | | |
-| full | _run the benchmark_ | | | | |
-
-> Fill this table by running `python benchmark/evaluate.py` (needs a Gemini key). Only put
-> numbers you actually measured on your resume.
+Run `python benchmark/evaluate.py` (needs a Gemini key) to get accuracy by difficulty level and
+median latency for both setups. All 50 gold queries are checked against the database in the test
+suite, so the benchmark itself is verified.
 
 ## Run it
 
